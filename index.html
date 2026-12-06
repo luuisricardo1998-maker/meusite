@@ -1,0 +1,1039 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8f1d32">
+<title>Para Suellen ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --red: #a83245;
+    --dark-red: #801d32;
+    --text: #66313b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 15% 15%, #fff8f2 0%, transparent 40%),
+        radial-gradient(ellipse at 85% 85%, #e9b7b7 0%, transparent 45%),
+        linear-gradient(135deg, #f8e5e1, #efd0cd, #fff1e9);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 35px 16px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "♡";
+    position: fixed;
+    color: #a8324520;
+    pointer-events: none;
+    font-family: 'Dancing Script', cursive;
+    z-index: 0;
+}
+
+body::before {
+    top: 5%;
+    left: 7%;
+    font-size: 180px;
+}
+
+body::after {
+    bottom: 2%;
+    right: 7%;
+    font-size: 210px;
+}
+
+.container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.top-decoration {
+    color: var(--red);
+    font-size: 19px;
+    letter-spacing: 9px;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(46px, 10vw, 68px);
+    font-weight: 600;
+    color: #922d40;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #89505a;
+    margin-bottom: 45px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 255px;
+    height: 165px;
+    margin: auto;
+    position: relative;
+    background: var(--red);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 15px 35px #70202d35, 0 0 0 8px #ffffff70;
+    transition: transform .4s;
+}
+
+.envelope:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #c75c6c, #a83245);
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    transform-origin: top;
+    transition: transform .8s ease;
+    z-index: 3;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope::after {
+    content: "♥";
+    position: absolute;
+    top: 55px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 35px;
+    color: #fff8f3;
+    z-index: 4;
+    transition: opacity .3s;
+}
+
+.envelope.open::after {
+    opacity: 0;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #922d40, #bd5262);
+    clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+    z-index: 2;
+}
+
+.envelope-label {
+    position: absolute;
+    bottom: 9px;
+    left: 12px;
+    width: calc(100% - 20px);
+    z-index: 5;
+    text-align: left;
+    color: #fff8f3;
+    font-size: 9px;
+    line-height: 1.7;
+    pointer-events: none;
+}
+
+.envelope-hint {
+    margin-top: 23px;
+    color: #89505a;
+    font-size: 12px;
+}
+
+/* CARTA */
+
+.letter {
+    display: none;
+    background: linear-gradient(145deg, #fffdf9, #fff5ef);
+    border: 1px solid #d9a2a2;
+    border-radius: 12px;
+    padding: 30px 29px;
+    margin-top: 34px;
+    text-align: left;
+    box-shadow: 0 18px 50px #70202d20;
+    position: relative;
+    animation: appear .9s ease;
+}
+
+.letter.show {
+    display: block;
+}
+
+.letter::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 17px;
+    color: #bd5262;
+    font-size: 23px;
+}
+
+.letter h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 36px;
+    text-align: center;
+    color: var(--red);
+    margin-bottom: 17px;
+}
+
+.letter-content {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.65;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+
+.letter-footer {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: var(--red);
+    text-align: right;
+    margin-top: 18px;
+}
+
+/* BOTÕES */
+
+.surprise-button,
+.last-surprise-button,
+.play-button {
+    border: none;
+    background: linear-gradient(135deg, #b94355, #801d32);
+    color: white;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 7px 20px #801d3235;
+    transition: .3s;
+}
+
+.surprise-button {
+    display: none;
+    margin: 24px auto 0;
+}
+
+.surprise-button:hover,
+.last-surprise-button:hover,
+.play-button:hover {
+    transform: translateY(-3px);
+}
+
+/* SEGUNDA SURPRESA */
+
+.second-surprise {
+    display: none;
+    margin-top: 35px;
+    animation: appear 1.2s ease;
+}
+
+.second-surprise.show {
+    display: block;
+}
+
+.surprise-card {
+    background: linear-gradient(145deg, #fffdf9, #fff1ec);
+    border: 1px solid #d9a2a2;
+    border-radius: 16px;
+    padding: 27px 22px;
+    box-shadow: 0 18px 50px #70202d25;
+}
+
+.surprise-title {
+    font-family: 'Dancing Script', cursive;
+    color: #922d40;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.surprise-intro {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: #89505a;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* FOTOS DA SUELLEN */
+
+.photos-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+    margin-bottom: 27px;
+}
+
+.photo-frame {
+    width: 100%;
+    max-width: 340px;
+    padding: 9px;
+    background: white;
+    border: 1px solid #d9a2a2;
+    border-radius: 13px;
+    box-shadow: 0 9px 25px #70202d20;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 460px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.photo-caption {
+    font-family: 'Dancing Script', cursive;
+    font-size: 23px;
+    color: var(--red);
+    margin-top: 9px;
+}
+
+/* ELOGIOS */
+
+.beauty-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.75;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+
+.beauty-text p {
+    margin-bottom: 17px;
+}
+
+.beauty-text .highlight {
+    color: var(--red);
+    font-weight: 600;
+    text-align: center;
+    display: block;
+    font-style: italic;
+    font-size: 18px;
+    margin: 22px 0;
+}
+
+.final-declaration {
+    font-family: 'Dancing Script', cursive;
+    font-size: 32px;
+    line-height: 1.4;
+    color: #922d40;
+    text-align: center;
+    margin-top: 28px;
+}
+
+.love-decoration {
+    text-align: center;
+    color: #b94355;
+    font-size: 22px;
+    letter-spacing: 8px;
+    margin-top: 20px;
+}
+
+/* ÚLTIMA SURPRESA */
+
+.last-surprise-wrap {
+    text-align: center;
+    margin: 8px 0 30px;
+    padding: 20px 14px;
+    background: #fff8f5;
+    border: 1px dashed #d9a2a2;
+    border-radius: 13px;
+}
+
+.last-surprise-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: #89505a;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+/* MÚSICA */
+
+.final-song {
+    display: none;
+    margin-top: 35px;
+    animation: appear 1s ease;
+}
+
+.final-song.show {
+    display: block;
+}
+
+.song-card {
+    background: linear-gradient(145deg, #fffdf9, #fff5ef);
+    border: 1px solid #d9a2a2;
+    border-radius: 16px;
+    padding: 30px 26px;
+    box-shadow: 0 18px 50px #70202d20;
+    text-align: center;
+}
+
+.song-intro {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+.play-button {
+    font-size: 14px;
+    padding: 15px 27px;
+}
+
+.status {
+    font-size: 12px;
+    color: #89505a;
+    margin-top: 12px;
+    min-height: 18px;
+}
+
+.lyrics {
+    margin-top: 28px;
+    text-align: center;
+    white-space: pre-line;
+    font: 16px/1.85 'Playfair Display', serif;
+    color: #66313b;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 25px;
+    border: 0;
+    background: transparent;
+    color: #922d40;
+    text-decoration: underline;
+    font: 13px 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+/* CORAÇÕES */
+
+.heart {
+    position: fixed;
+    bottom: -35px;
+    color: #b94355;
+    opacity: .55;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* CELULAR */
+
+@media(max-width: 480px) {
+    body {
+        padding: 25px 13px;
+    }
+
+    .letter {
+        padding: 25px 21px;
+    }
+
+    .letter-content {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .letter h2 {
+        font-size: 32px;
+    }
+
+    .envelope {
+        width: 235px;
+        height: 155px;
+    }
+
+    .envelope-label {
+        font-size: 8px;
+        left: 9px;
+        width: calc(100% - 15px);
+    }
+
+    .surprise-card,
+    .song-card {
+        padding: 24px 17px;
+    }
+
+    .surprise-title {
+        font-size: 34px;
+    }
+
+    .beauty-text {
+        font-size: 15px;
+    }
+
+    .final-declaration {
+        font-size: 29px;
+    }
+
+    .lyrics {
+        font-size: 15px;
+        line-height: 1.75;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="top-decoration">♡ ✧ ♡</div>
+
+    <h1>Para você, Suellen</h1>
+
+    <p class="subtitle">
+        Um pequeno carinho em forma de palavras...
+    </p>
+
+    <!-- ENVELOPE -->
+
+    <div class="envelope-area">
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-label">
+                <strong>De:</strong> Luis video<br>
+                <strong>Para:</strong> Suellen aqui do parlatório ❤️
+            </div>
+
+        </div>
+
+        <p class="envelope-hint" id="hint">
+            Abra seu envelope com carinho ♡
+        </p>
+
+    </div>
+
+    <!-- CARTA -->
+
+    <section class="letter" id="letter">
+
+        <h2>Com muito carinho...</h2>
+
+        <div class="letter-content" id="letterContent"></div>
+
+        <div class="letter-footer">
+            Com carinho, Luis. ♡
+        </div>
+
+        <button
+            class="surprise-button"
+            id="surpriseButton"
+            onclick="showSurprise()">
+            Tenho mais uma surpresa para você ❤️
+        </button>
+
+    </section>
+
+    <!-- SEGUNDA SURPRESA -->
+
+    <section class="second-surprise" id="secondSurprise">
+
+        <div class="surprise-card">
+
+            <h2 class="surprise-title">
+                Agora quero falar de você... ❤️
+            </h2>
+
+            <p class="surprise-intro">
+                Não há palavras suficientes para descrever a sua beleza,
+                mas eu irei tentar haha! ❤️
+            </p>
+
+            <!-- AS DUAS FOTOS -->
+
+            <div class="photos-container">
+
+                <div class="photo-frame">
+
+                    <img
+                        src="foto 01.jpeg"
+                        alt="Ilustração de Suellen"
+                        onerror="this.alt='Não foi possível carregar a primeira foto. Confira o nome do arquivo.'">
+
+                    <div class="photo-caption">
+                        Uma beleza digna de animação, mas com um encanto que só você tem. ❤️
+                    </div>
+
+                </div>
+
+                <div class="photo-frame">
+
+                    <img
+                        src="foto 02.jpeg"
+                        alt="Foto de Suellen"
+                        onerror="this.alt='Não foi possível carregar a segunda foto. Confira o nome do arquivo.'">
+
+                    <div class="photo-caption">
+                        Princesas existem nos contos, mas você é real. ❤️
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ELOGIOS -->
+
+            <div class="beauty-text">
+
+                <p>
+                    Você é linda de um jeito que não precisa de filtros,
+                    produção ou qualquer esforço para impressionar.
+                    Até nos seus momentos mais simples, existe algo em
+                    você que chama atenção.
+                </p>
+
+                <span class="highlight">
+                    Você é aquele tipo de mulher que a gente olha uma vez,
+                    admira... e depois olha de novo só para ter certeza
+                    de que é tão linda quanto parece. Hahaha! ❤️
+                </span>
+
+                <p>
+                    E vou confessar uma coisa: acho que poderia passar
+                    um bom tempo tentando encontrar elogios diferentes
+                    para você, mas ainda assim sentiria que não consegui
+                    fazer justiça à sua beleza.
+                </p>
+
+                <p>
+                    Se algum dia você esquecer o quanto é maravilhosa,
+                    espero que se lembre de que existe alguém aqui que
+                    nunca deixa de perceber isso.
+                </p>
+
+            </div>
+
+            <div class="final-declaration">
+                Nunca deixe de enxergar a beleza que existe em você.
+                Porque, aos meus olhos, você é simplesmente maravilhosa! ❤️
+            </div>
+
+            <div class="love-decoration">
+                ♡ ✧ ♥ ✧ ♡
+            </div>
+
+            <div class="letter-footer">
+                Com carinho, Luis. ❤️
+            </div>
+
+            <!-- ÚLTIMA SURPRESA -->
+
+            <div class="last-surprise-wrap">
+
+                <p class="last-surprise-text">
+                    Pensou que acabou? Tenho uma última surpresa ❤️
+                </p>
+
+                <button
+                    class="last-surprise-button"
+                    type="button"
+                    onclick="showFinalSong()">
+                    Descobrir a última surpresa ♡
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MÚSICA -->
+
+    <section class="final-song" id="finalSong">
+
+        <div class="surprise-card">
+
+            <h2 class="surprise-title">
+                Essa é a última surpresa...
+            </h2>
+
+            <p class="surprise-intro">
+                Fiz uma música pensando em você ❤️
+            </p>
+
+            <div class="song-card">
+
+                <p class="song-intro">
+                    Agora é só apertar o botão, dar o play e ouvir
+                    com carinho. Essa canção é toda sua! ❤️
+                </p>
+
+                <audio id="song" loop>
+                    <source src="musica.mp3" type="audio/mpeg">
+                    Seu navegador não suporta áudio.
+                </audio>
+
+                <button
+                    class="play-button"
+                    id="playButton"
+                    type="button"
+                    onclick="toggleMusic()">
+                    ▶ Iniciar a música
+                </button>
+
+                <p class="status" id="status">
+                    A música só começa quando você clicar.
+                </p>
+
+                <div class="lyrics">
+
+🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵🎵
+Lá no parlatório, quando você chega
+Até conversa séria perde a pressa
+Suellen, teu sorriso muda o ambiente
+E todo mundo nota, naturalmente
+
+Linda por fora, por dentro também
+Tem inteligência que faz tão bem
+Atentada, cheia de opinião
+E ainda escolhe filme de campeão
+
+Suellen, cê é coisa rara de encontrar
+Bonita desse jeito, difícil não notar
+Esperta, divertida, dona do seu jeito
+E nos filmes, acerta em cheio
+Suellen, deixa eu dizer sem rodeio
+Você é maravilhosa por inteiro
+
+Se a turma fica indecisa no sofá
+Você já sabe o que vai conquistar
+Tem faro pra história que prende a atenção
+E um comentário certeiro no fim da sessão
+
+Linda por fora, por dentro também
+Tem inteligência que faz tão bem
+Atentada, cheia de opinião
+E ainda escolhe filme de campeão
+
+Suellen, cê é coisa rara de encontrar
+Bonita desse jeito, difícil não notar
+Esperta, divertida, dona do seu jeito
+E nos filmes, acerta em cheio
+Suellen, deixa eu dizer sem rodeio
+Você é maravilhosa por inteiro
+
+Que sorte de quem ganha teu bom-dia
+Teu jeito acende qualquer rotina
+Com esse coração e essa cabeça brilhante
+Você faz qualquer lugar ficar mais interessante
+
+Suellen, cê é coisa rara de encontrar
+Bonita desse jeito, difícil não notar
+Esperta, divertida, dona do seu jeito
+E nos filmes, acerta em cheio
+Suellen, pode acreditar no que eu digo
+Você é o melhor destaque desse recinto
+
+Suellen, teu brilho é verdadeiro
+
+                </div>
+
+            </div>
+
+            <button
+                class="back-button"
+                type="button"
+                onclick="backToLetter()">
+                ♡ Voltar para a carta
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+
+/* TEXTO DA CARTA */
+
+const message = `Oi, Suellen! ❤️
+
+Sei que essa semana tem sido difícil e que às vezes tudo parece pesado demais. Queria poder tirar um pouquinho desse peso do seu coração e trazer um pouco de paz para sua mente.
+
+Quero que você saiba que não precisa estar bem o tempo todo, nem fingir que está tudo certo. Respeite seu tempo, respire fundo e não se cobre tanto. Você também merece descansar e receber carinho.
+
+Mesmo nos dias difíceis, não se esqueça da pessoa incrível que você é. Uma fase ruim não define você, e você não precisa enfrentar tudo sozinha.
+
+Se precisar conversar, desabafar ou simplesmente de alguém por perto, saiba que pode contar comigo.
+
+Espero que seus próximos dias sejam mais leves, que seu coração encontre paz e que você tenha muitos motivos para sorrir novamente.
+
+Cuide-se, Suellen. Você merece todo o carinho do mundo. ❤️`;
+
+let opened = false;
+let surpriseOpened = false;
+
+/* ABRIR ENVELOPE */
+
+function openLetter() {
+
+    if (opened) return;
+
+    opened = true;
+
+    document.getElementById("envelope").classList.add("open");
+
+    document.getElementById("hint").style.display = "none";
+
+    setTimeout(() => {
+
+        document.getElementById("letter").classList.add("show");
+
+        typeMessage();
+
+    }, 700);
+
+}
+
+/* EFEITO DE DIGITAÇÃO */
+
+function typeMessage() {
+
+    const element = document.getElementById("letterContent");
+
+    const button = document.getElementById("surpriseButton");
+
+    let index = 0;
+
+    function type() {
+
+        if (index < message.length) {
+
+            element.textContent += message.charAt(index++);
+
+            setTimeout(type, 24);
+
+        } else {
+
+            button.style.display = "block";
+
+        }
+
+    }
+
+    type();
+
+}
+
+/* MOSTRAR SEGUNDA SURPRESA */
+
+function showSurprise() {
+
+    if (surpriseOpened) return;
+
+    surpriseOpened = true;
+
+    const surprise = document.getElementById("secondSurprise");
+
+    document.getElementById("surpriseButton").style.display = "none";
+
+    surprise.classList.add("show");
+
+    for (let i = 0; i < 35; i++) {
+
+        setTimeout(createHeart, i * 100);
+
+    }
+
+    setTimeout(() => {
+
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 250);
+
+}
+
+/* CORAÇÕES FLUTUANTES */
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent = ["♡", "♥", "✧", "💕"][
+        Math.floor(Math.random() * 4)
+    ];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.fontSize = (14 + Math.random() * 17) + "px";
+
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+
+}
+
+setInterval(createHeart, 1800);
+
+/* MOSTRAR ÚLTIMA SURPRESA */
+
+function showFinalSong() {
+
+    const section = document.getElementById("finalSong");
+
+    section.classList.add("show");
+
+    setTimeout(() => {
+
+        section.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }, 100);
+
+}
+
+/* VOLTAR PARA A CARTA */
+
+function backToLetter() {
+
+    const song = document.getElementById("song");
+
+    song.pause();
+
+    document.getElementById("playButton").textContent =
+        "▶ Continuar a música";
+
+    document.getElementById("status").textContent =
+        "Música pausada.";
+
+    document.getElementById("finalSong").classList.remove("show");
+
+    document.getElementById("secondSurprise").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+/* CONTROLE DA MÚSICA */
+
+const song = document.getElementById("song");
+
+const playButton = document.getElementById("playButton");
+
+const statusText = document.getElementById("status");
+
+async function toggleMusic() {
+
+    if (song.paused) {
+
+        try {
+
+            await song.play();
+
+            playButton.textContent = "Ⅱ Pausar a música";
+
+            statusText.textContent = "Aproveite essa canção ❤️";
+
+        } catch (error) {
+
+            statusText.textContent =
+                "Não foi possível iniciar. Confira se musica.mp3 está na mesma pasta.";
+
+        }
+
+    } else {
+
+        song.pause();
+
+        playButton.textContent = "▶ Continuar a música";
+
+        statusText.textContent = "Música pausada.";
+
+    }
+
+}
+
+song.addEventListener("ended", () => {
+
+    playButton.textContent = "▶ Iniciar a música";
+
+    statusText.textContent = "A música terminou. ❤️";
+
+});
+
+</script>
+
+</body>
+</html>
